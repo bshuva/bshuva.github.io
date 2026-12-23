@@ -3,7 +3,7 @@ const { projectEntry, index } = Astro.props;
 ---
 
 <li style={index % 3 === 0 ? "grid-column: 1 / -1;" : ""}>
-  <a href=`/projects/${projectEntry.slug}`>
+  <a href=`/projects/${projectEntry.id}`>
     <img
       src={projectEntry.data.thumbnail}
       alt={projectEntry.data.title}
@@ -85,7 +85,8 @@ const { projectEntry, index } = Astro.props;
     gap: 0.25rem;
     opacity: 0.6;
 
-    & > li:not(:last-child)::after {
+   & > li:not(:last-child)::after {
       content: " · ";
+    }
   }
 </style>
