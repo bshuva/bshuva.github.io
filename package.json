@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && git push origin main"
+    "deploy": "astro build && git push origin master"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
