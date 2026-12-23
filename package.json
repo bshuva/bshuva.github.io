@@ -2,12 +2,13 @@
   "name": "portfolio-2",
   "type": "module",
   "version": "0.0.1",
-  "scripts": {
+"scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "astro build && git push origin main"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
