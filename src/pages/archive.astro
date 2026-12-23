@@ -1,0 +1,35 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const uxProjects = await getCollection("uxProjects", ({ data }) => data.archived);
+const otherProjects = await getCollection("otherProjects", ({ data }) => data.archived);
+
+const projectEntries = [...uxProjects, ...otherProjects].sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout title="Archive">
+  <PageHeader title="Archive" description="Older projects." />
+  <ul class="archive">
+    {projectEntries.map((projectEntry, index) => <ProjectCard {projectEntry} {index} />)}
+  </ul>
+</BaseLayout>
+
+<style>
+  .archive {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

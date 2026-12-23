@@ -7,6 +7,7 @@ const otherProjectsCollection = defineCollection({
     title: z.string(),
     date: z.date(),
     categories: z.array(z.string()),
+    archived: z.boolean().default(false),
   }),
 });
 
@@ -17,6 +18,7 @@ const uxProjectsCollection = defineCollection({
     title: z.string(),
     date: z.date(),
     categories: z.array(z.string()),
+    archived: z.boolean().default(false),
   }),
 });
 

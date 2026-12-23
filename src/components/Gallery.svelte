@@ -31,14 +31,22 @@
     {#each images as image}
         <a
             class="gallery-link"
-            href={image.default.src}
-            data-img={image.default.src}
-            data-thumb={image.default.src}
-            data-width={image.default.width}
-            data-height={image.default.height}
+            href={image.full}
+            data-img={image.full}
+            data-thumb={image.thumb}
+            data-width={image.width}
+            data-height={image.height}
+            data-alt={image.alt}
             onclick={preventDefault(openGallery)}
         >
-            <img src={image.default.src} />
+            <img
+                src={image.thumb}
+                width={image.thumbWidth}
+                height={image.thumbHeight}
+                alt={image.alt}
+                loading="lazy"
+                decoding="async"
+            />
         </a>
     {/each}
 </div>
@@ -52,6 +60,9 @@
     }
 
     img {
-        max-height: 40vh;
+        height: 40vh;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
     }
 </style>

@@ -6,8 +6,8 @@ import ProjectCard from "../components/ProjectCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 import { getCollection } from "astro:content";
-const uxProjectEntries = await getCollection("uxProjects");
-const otherProjectEntries = await getCollection("otherProjects");
+const uxProjectEntries = await getCollection("uxProjects", ({ data }) => !data.archived);
+const otherProjectEntries = await getCollection("otherProjects", ({ data }) => !data.archived);
 const projectEntries = [...uxProjectEntries, ...otherProjectEntries];
 
 const journalEntries = await getCollection("journals");

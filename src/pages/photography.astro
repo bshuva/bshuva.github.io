@@ -2,8 +2,34 @@
 import PageHeader from "../components/PageHeader.astro";
 import Gallery from "../components/Gallery.svelte";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 
-const photography = await Astro.glob("../assets/photography/*");
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/photography/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}",
+  { eager: true },
+);
+
+const photography = await Promise.all(
+  Object.entries(files).map(async ([path, file]) => {
+    const original = file.default;
+    const thumb = await getImage({ src: original, height: 800 });
+    const full = await getImage({
+      src: original,
+      width: Math.min(2000, original.width),
+    });
+
+    return {
+      thumb: thumb.src,
+      thumbWidth: thumb.attributes.width,
+      thumbHeight: thumb.attributes.height,
+      full: full.src,
+      width: full.attributes.width,
+      height: full.attributes.height,
+     alt: (path.split("/").pop() ?? "").replace(/\.[^.]+$/, "").replace(/[-_]/g, " "),
+    };
+  }),
+);
 ---
 
 <BaseLayout title="Photography">
@@ -19,9 +45,6 @@ const photography = await Astro.glob("../assets/photography/*");
   }
 </style>
 
-
-
----
 
 
 
