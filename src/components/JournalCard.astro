@@ -3,7 +3,7 @@ const { journalEntry } = Astro.props;
 ---
 
 <li>
-    <a href=`/journals/${journalEntry.slug}`>
+    <a href=`/journals/${journalEntry.id}`>
         <h2>{journalEntry.data.title}</h2>
         <p>{journalEntry.data.excerpt}</p>
     </a>
